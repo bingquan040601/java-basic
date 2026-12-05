@@ -98,6 +98,8 @@ System.out.println("admin".equals(input)); // false，不抛 NullPointerExceptio
 
 ### 3. 掌握常用 API，并处理边界情况
 
+> 完整可运行示例：[StringCommonApiExamples.java](../src/string/StringCommonApiExamples.java)：包含输入清洗、内容比较、查找截取、替换、拆分合并、数字转换、循环拼接和 UTF-8 编码，代码基于 JDK 8 并配有中文注释。
+
 ```java
 String text = "  Java Basic  ";
 
