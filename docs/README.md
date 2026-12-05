@@ -7,6 +7,8 @@
 | 主题 | 内容 | 文档 |
 | --- | --- | --- |
 | String | 使用 STAR 法总结字符串原理、常用 API、格式化场景、性能选型与常见坑 | [Java String 学习总结](String.md) |
+| instanceof 与类型检查 | 使用 STAR 法总结运行时类型检查、安全转换、外部数据校验、泛型限制与工具选型 | [Java instanceof 与类型检查实战总结](Instanceof.md) |
+| 变量与类型转换 | 使用 STAR 法总结变量声明、初始化、作用域、命名、类型转换、精度边界与 final 引用 | [Java 变量与类型转换实战总结](Variable.md) |
 
 ## STAR 使用方式
 
