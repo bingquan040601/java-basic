@@ -31,6 +31,29 @@
 
 ## A — Action：学习过程、核心知识与代码实践
 
+### 前端转 Java 注意：console.log 与 System.out
+
+| 易混点 | Java 写法与规则 | 不要直接套用的 JS 经验 |
+| --- | --- | --- |
+| 是否换行 | `println` 换行，`print` 和 `printf` 不换行 | 不要默认所有输出方法都像常见 `console.log()` 一样自动换行 |
+| 多参数输出 | 普通 `println` 只接收一个参数；需要拼接，或使用 `printf` 格式模板 | 不能照搬 `console.log("姓名", name, "年龄", age)` 的参数形式 |
+| 文本插值 | JDK 8 使用 `+`、`String.format()` 或 `printf()` | Java 不会解析 JS 模板字符串中的 `${name}` |
+| 数组输出 | 一维数组通常用 `Arrays.toString(array)` | 直接打印 Java 数组不会像浏览器控制台那样友好展开元素 |
+| `%c` 的含义 | Java `printf` 中 `%c` 表示字符 | 浏览器控制台常用 `%c` 添加 CSS 样式，这套规则不能套到 Java |
+| 空值 | 引用可以是 `null`，局部变量未初始化不能读取 | Java 没有 JS 的 `undefined`，也不能把未初始化局部变量直接打印 |
+
+```java
+String name = "张三";
+int age = 25;
+
+System.out.println("姓名：" + name + "，年龄：" + age);
+System.out.printf("姓名：%s，年龄：%d%n", name, age);
+// System.out.println("姓名", name); // 编译错误：没有这种 println 重载
+// System.out.println(`你好 ${name}`); // 不是合法 Java 字符串语法
+```
+
+**可以复用的经验：**简单调试输出与正式日志仍然不是一回事。前端生产项目需要规范日志，Java 后端同样应使用合适的日志框架，而不是长期依赖控制台打印。
+
 ### 1. 先明确三种打印方式的核心区别
 
 `System.out` 是标准输出流，`print`、`println`、`printf` 都是它提供的输出方法。

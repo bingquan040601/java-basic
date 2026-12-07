@@ -2,6 +2,16 @@
 
 本目录用于沉淀 Java 基础知识、示例代码总结和面试表达。
 
+> **前端转 Java 学习提示：**各主题逐步补充「前端转 Java 注意」，区分 Java 与 JavaScript 在静态类型、隐式转换、相等性、真假值和 API 上的差异。相似语法确实同义时也会明确说明，不为了对照而制造差异。
+
+## 推荐阅读顺序
+
+1. [变量与类型转换](Variable.md)：先建立静态类型思维，重点区分 `final`、Java `var`、JS `const`/`var` 和 `undefined`。
+2. [运算符](Operator.md)：重点区分整数除法、字符串 `==`、truthy/falsy 和 `char` 加法。
+3. [String](String.md)：重点区分 `equals()`、`length()`、`charAt()`、`substring()` 和正则分隔。
+4. [控制台打印](Print.md) 与 [控制台输入输出](InputOutput.md)：从 `console.log`、模板字符串和 JS `parseInt` 过渡到 Java API。
+5. [instanceof 与类型检查](Instanceof.md)：理解 Java 类/接口继承、运行时类型和 JS 原型链检查的不同模型。
+
 ## 文档索引
 
 | 主题 | 内容 | 文档 |
@@ -10,6 +20,8 @@
 | 控制台打印 | 使用 STAR 法总结 print、println、printf 的换行差异、格式化规则、常见坑与场景选型 | [Java 常见打印方式学习总结](Print.md) |
 | instanceof 与类型检查 | 使用 STAR 法总结运行时类型检查、安全转换、外部数据校验、泛型限制与工具选型 | [Java instanceof 与类型检查实战总结](Instanceof.md) |
 | 变量与类型转换 | 使用 STAR 法总结变量声明、初始化、作用域、命名、类型转换、精度边界与 final 引用 | [Java 变量与类型转换实战总结](Variable.md) |
+| 运算符 | 使用 STAR 法总结算术、比较、赋值、逻辑、位运算、三元运算符，以及订单和权限场景中的常见坑 | [Java 运算符实战总结](Operator.md) |
+| 控制台输入输出 | 使用 STAR 法总结 print、println、printf、Scanner、混合读取、非法输入处理和业务校验 | [Java 控制台输入输出实战总结](InputOutput.md) |
 
 ## STAR 使用方式
 

@@ -40,6 +40,34 @@
 
 ## A — Action：学习过程、核心知识与代码实践
 
+### 前端转 Java 注意：两种 instanceof 的类型模型不同
+
+| 易混点 | Java 规则 | JS 经验容易造成的误判 |
+| --- | --- | --- |
+| 检查依据 | 检查运行时对象是否属于指定类、子类或接口实现 | JS `instanceof` 主要沿原型链检查构造函数的 prototype，模型不同 |
+| 左侧基本类型 | `int`、`boolean` 等基本类型不能直接作为 `instanceof` 左操作数 | 不要只记 JS 中原始值通常返回 false；Java 往往直接编译失败 |
+| `null` | `null instanceof String` 为 `false` | 这一点与常见 JS `null instanceof Object` 结果相同，无需强行区分 |
+| `typeof` | Java 没有 JS 的 `typeof` 运算符；应结合静态类型、`instanceof` 或反射 API | 不要把 `getClass()` 当成万能替代，尤其 null 上调用会抛空指针异常 |
+| 强制类型转换 | `(String) value` 只是声明并检查引用转换，不会把 Integer 内容转成字符串 | 不要把它当成 JS `String(value)` 那样的类型转换函数 |
+| 泛型检查 | 运行时不能写 `value instanceof List<String>`，只能检查可具体化类型如 `List<?>` | 不要假设泛型参数在运行时仍然完整存在 |
+
+```java
+Object value = "123";
+
+if (value instanceof String) {
+    String text = (String) value; // 安全：对象本来就是 String
+    System.out.println(text);
+}
+
+// Integer number = (Integer) value; // 能通过编译，但运行时抛出 ClassCastException
+String converted = String.valueOf(value); // 需要转换内容时，使用明确的转换 API
+
+// int count = 5;
+// System.out.println(count instanceof Integer); // 编译错误：左侧是基本类型
+```
+
+**迁移重点：**JS 中需要理解构造函数和原型链；Java 中需要理解编译时类型、运行时类型、类/接口继承和类型擦除。`getClass()` 是精确运行时类检查，`instanceof` 则接受子类型，两者不能混用。
+
 ### 1. 先建立正确模型：instanceof 检查运行时对象
 
 基本语法：

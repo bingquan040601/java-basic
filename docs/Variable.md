@@ -36,6 +36,27 @@
 
 ## A — Action：学习过程、核心知识与代码实践
 
+### 前端转 Java 注意：变量声明与类型转换
+
+| 易混点 | Java 规则 | 不要直接套用的 JS 经验 |
+| --- | --- | --- |
+| 变量声明 | `int count = 5;` 后，`count` 的类型固定为 `int` | 不要把 `let count = 5` 后再赋其他类型值的动态类型经验带过来 |
+| 未初始化值 | Java 没有 `undefined`；局部变量未确定赋值就读取会直接编译失败 | 不要期待读取未赋值局部变量能得到一个特殊值 |
+| `final` 与 `const` | `final` 限制重新赋值；`final List` 仍可能修改列表内容 | 与 JS `const` 对象属性仍可能修改相似，但两者所属语言规则并不完全相同 |
+| Java `var` | JDK 10+ 的局部变量类型推断，类型在编译期确定 | 与 JS 的函数作用域、提升等 `var` 规则完全无关 |
+| 数字类型 | `byte`、`int`、`long`、`float`、`double` 等类型有不同范围和精度 | 不要只用 JS `Number` 的模型理解 Java 整数溢出与浮点精度 |
+| 字符串转整数 | `Integer.parseInt()` 要求整个字符串符合整数格式，失败会抛异常 | JS `parseInt("25px")` 可以得到 `25`，Java 不允许这样读取数字前缀 |
+
+```java
+String input = "25px";
+// int age = Integer.parseInt(input); // 运行时抛出 NumberFormatException
+
+int age = Integer.parseInt("25"); // 25
+// age = "26";                     // 编译错误：不能把 String 赋给 int
+```
+
+**可以复用的前端经验：**优先使用有意义的名字、缩小变量作用域、避免无意义重新赋值，这些习惯在 Java 中同样适用。需要建立的新习惯是：先确定类型，再考虑值和转换边界。
+
 ### 1. 变量声明与初始化
 
 Java 是静态类型语言，变量的类型在编译时确定。局部变量通常采用“声明时初始化”的方式：
