@@ -36,6 +36,30 @@
 
 ## A — Action：学习过程、核心知识与代码实践
 
+### 前端转 Java 注意：String API 与比较方式
+
+| 易混点 | Java 写法与规则 | JS 使用习惯不能直接照搬的地方 |
+| --- | --- | --- |
+| 字符串本质 | `String` 是不可变引用类型对象 | JS 字符串是原始值；两者内容都不可变，但类型模型不同 |
+| 内容比较 | 使用 `equals()`；可空时用 `Objects.equals()` | 不要拿 Java `==` 代替 JS 字符串的 `===` |
+| 获取长度 | `text.length()`，这是方法调用 | JS 使用 `text.length` 属性，Java 漏写括号会编译失败 |
+| 获取单个字符 | `text.charAt(0)` 返回 `char`，可写成 `'A'` | JS `charAt()` 返回字符串；Java 的 `char` 不是 String |
+| 截取字符串 | `substring()` 对负数、越界、起止顺序错误会抛异常 | 不要依赖 JS `substring()` 对参数进行截断或交换的宽松处理 |
+| 分隔字符串 | `split()` 接收正则表达式 | 按字面点号分隔要写 `split("\\.")`，不能只写 `split(".")` |
+| 空值 | 字符串引用可以是 `null`，调用其方法前要考虑空指针 | Java 没有 JS 的 `undefined`，也不能用真假值替代显式 null 判断 |
+
+```java
+String text = "Java";
+System.out.println(text.length());       // 4：方法调用
+System.out.println(text.charAt(0));      // J：返回值类型是 char
+System.out.println("a.b".split("\\.").length); // 2：点号已按正则转义
+
+String other = "Java";
+System.out.println(text.equals(other));  // true：推荐的内容比较
+```
+
+**一个可以复用的相似点：**Java String 和 JS 字符串都使用 UTF-16 代码单元计算常见的长度索引，因此某些补充平面字符（例如不少 emoji）在 `length()`/`length` 中都可能计为 2。不要把一个 `char` 简单理解成用户看到的一个完整字素。
+
 ### 1. 先理解本质：String 是不可变对象
 
 `String` 表示字符串，底层存储字符序列。对象创建后，其内容不能被修改。
