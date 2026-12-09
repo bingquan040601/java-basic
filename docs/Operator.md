@@ -299,7 +299,7 @@ System.out.println(1 < number && number < 10); // true
 
 因为 `1 < number` 先得到 `boolean`，不能继续与 `int` 做 `<` 比较。
 
-对应代码：[OperatorPracticalExamples.java:116](../src/operator/OperatorPracticalExamples.java#L116)
+对应代码：[OperatorPracticalExamples.java:117](../src/operator/OperatorPracticalExamples.java#L117)
 
 ### 5. 赋值运算符：复合赋值包含隐式转换
 
@@ -347,7 +347,7 @@ System.out.println(overflowed); // -2147483648，发生溢出
 
 **实践原则：**`+=` 很方便，但不会自动保证数值精确、范围安全或业务合法。类型不同或可能溢出时，必须额外检查。
 
-对应代码：[OperatorPracticalExamples.java:168](../src/operator/OperatorPracticalExamples.java#L168)
+对应代码：[OperatorPracticalExamples.java:169](../src/operator/OperatorPracticalExamples.java#L169)
 
 ### 6. 逻辑运算符：短路是求值规则，不只是性能优化
 
@@ -416,11 +416,41 @@ if (x == 0) {
 }
 ```
 
-对应代码：[OperatorPracticalExamples.java:208](../src/operator/OperatorPracticalExamples.java#L208)
+对应代码：[OperatorPracticalExamples.java:209](../src/operator/OperatorPracticalExamples.java#L209)
 
 ### 7. 位运算符：操作二进制位，不等同于逻辑条件
 
-以 `5 = 0101`、`3 = 0011` 的低四位为例：
+`int` 一共有 32 位。为了方便观察，下面的正数只写低 4 位，省略的高位都是 `0`。二进制和十进制一样有位权，只是从右往左依次为 `1、2、4、8……`：
+
+```text
+位权：  8 4 2 1
+5：     0 1 0 1    因为 4 + 1 = 5
+3：     0 0 1 1    因为 2 + 1 = 3
+```
+
+`&`、`|`、`^` 会把两个数的对应位上下对齐，再逐列计算：
+
+```text
+按位与 &：两位都是 1，结果才是 1
+    0101 (5)
+&   0011 (3)
+------------
+    0001 (1)
+
+按位或 |：至少一位是 1，结果就是 1
+    0101 (5)
+|   0011 (3)
+------------
+    0111 (7)    4 + 2 + 1 = 7
+
+按位异或 ^：两位不同得 1，相同得 0
+    0101 (5)
+^   0011 (3)
+------------
+    0110 (6)    4 + 2 = 6
+```
+
+各运算符速查：
 
 | 运算符 | 含义 | 示例结果 |
 | --- | --- | --- |
@@ -431,6 +461,17 @@ if (x == 0) {
 | `<<` | 左移，右侧补 0 | `5 << 1 == 10` |
 | `>>` | 带符号右移，左侧补符号位 | `-5 >> 1 == -3` |
 | `>>>` | 无符号右移，左侧补 0 | `-5 >>> 1 == 2147483645` |
+
+`~` 和负数移位必须看完整的 32 位，不能只取反或移动上面展示的低 4 位。Java 使用补码表示整数，以 `-5` 为例（每 8 位分为一组）：
+
+```text
+-5        = 11111111 11111111 11111111 11111011
+-5 >> 1   = 11111111 11111111 11111111 11111101 = -3
+            ↑ 带符号右移：左侧补符号位 1
+
+-5 >>> 1  = 01111111 11111111 11111111 11111101 = 2147483645
+            ↑ 无符号右移：左侧固定补 0，原来的负数因此变成正数
+```
 
 注意：
 
@@ -466,7 +507,7 @@ permissions ^= read;    // 切换读权限：有则移除，无则添加
 
 权限位适合紧凑编码、协议或底层场景。普通业务如果不需要位压缩，通常优先使用 `Set` 或 `EnumSet`，避免魔法数字和位操作降低可读性。
 
-对应代码：[位运算示例](../src/operator/OperatorPracticalExamples.java#L249)、[权限位示例](../src/operator/OperatorPracticalExamples.java#L274)
+对应代码：[位运算示例](../src/operator/OperatorPracticalExamples.java#L253)、[权限位示例](../src/operator/OperatorPracticalExamples.java#L297)
 
 ### 8. 三元运算符：适合简单选值，不适合堆叠业务分支
 
@@ -514,7 +555,7 @@ if (age < 40) {
 
 **选择原则：**一个简单条件、两个清晰结果，可以使用三元运算符；出现多层嵌套、复杂条件或分支副作用时，优先 `if-else` 或提取方法。
 
-对应代码：[OperatorPracticalExamples.java:305](../src/operator/OperatorPracticalExamples.java#L305)
+对应代码：[OperatorPracticalExamples.java:328](../src/operator/OperatorPracticalExamples.java#L328)
 
 ### 9. 运算符优先级：理解规则，也要主动加括号
 
@@ -597,7 +638,7 @@ int remainingStock = canFulfill ? stock - requestedQuantity : stock;
 3. 简单选值使用三元运算符，复杂逻辑仍应提取为有名称的方法。
 4. 库存判断同时检查正数与上限，不能只判断 `requestedQuantity <= stock`。
 
-对应代码：[OperatorPracticalExamples.java:342](../src/operator/OperatorPracticalExamples.java#L342)
+对应代码：[OperatorPracticalExamples.java:365](../src/operator/OperatorPracticalExamples.java#L365)
 
 ### 11. 开发常见坑速查
 
